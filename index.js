@@ -1,45 +1,39 @@
-gsap.registerPlugin(ScrollTrigger);
+const lenis = new Lenis()
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000))
+gsap.ticker.lagSmoothing(0)
+gsap.registerPlugin(ScrollTrigger)
+
 const config = {
   gap: 0.08,
   speed: 0.3,
   arcRadius: 500
 }
 
-const spotlighrItems = [
-  { name: "Item 1", image: "./a.jpg" },
-  { name: "Item 2", image: "./b.jpg" },
-  { name: "Item 3", image: "./a.jpg" },
-  { name: "Item 4", image: "./b.jpg" },
-  { name: "Item 5", image: "./a.jpg" },
-  { name: "Item 6", image: "./b.jpg" },
-  { name: "Item 7", image: "./a.jpg" },
-  { name: "Item 8", image: "./b.jpg" },
-  { name: "Item 9", image: "./a.jpg" },
-  { name: "Item 10", image: "./b.jpg" },
-]
+const spotlightItems = Array.from({ length: 10 }, (_, index) => ({
+  name: `Item ${index + 1}`,
+  image: `./${String.fromCharCode(97 + index % 2)}.jpg`
+}))
 
-const lenis = new Lenis()
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((time) => lenis.raf(time * 1000))
-gsap.ticker.lagSmoothing(0);
-
-const titlesContainer = document.querySelector('.spotlight-titles');
-const imagesContainer = document.querySelector('.spotlight-images');
-const spotlightHeader = document.querySelector('.spotlight-header');
-const titlesContainerElement = document.querySelector('.spotlight-titles-container');
-const introTextElement = document.querySelectorAll('.spotlight-intro-text');
+const titlesContainerElement = document.querySelector('.spotlight-titles-container')
+const titlesContainer = document.querySelector('.spotlight-titles')
+const imagesContainer = document.querySelector('.spotlight-images')
+const spotlightHeader = document.querySelector('.spotlight-header')
+const introTextElement = document.querySelectorAll('.spotlight-intro-text')
 
 const imageElements = []
-spotlighrItems.forEach((item, index) => {
+
+spotlightItems.forEach((item, index) => {
+  const { name, image } = item
   const titleElement = document.createElement('h1');
-  titleElement.textContent = item.name;
+  titleElement.textContent = name;
   if (index === 0) titleElement.style.opacity = 1;
   titlesContainer.appendChild(titleElement);
 
   const imageWrapper = document.createElement('div');
   imageWrapper.className = 'spotlight-img';
   const imageElement = document.createElement('img');
-  imageElement.src = item.image;
+  imageElement.src = image;
   imageWrapper.appendChild(imageElement);
   imagesContainer.appendChild(imageWrapper);
   imageElements.push(imageWrapper);
@@ -208,7 +202,7 @@ ScrollTrigger.create({
           titleElements[currentActiveIndex].style.opacity = 0.25;
         }
         titleElements[closetIndex].style.opacity = 1;
-        document.querySelector('.spotlight-bg-img img').src = spotlighrItems[closetIndex].image;
+        document.querySelector('.spotlight-bg-img img').src = spotlightItems[closetIndex].image;
         currentActiveIndex = closetIndex;
       }
     }

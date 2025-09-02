@@ -4,7 +4,7 @@
   --primary-color: #007bff;
   --secondary-color: #6c757d;
 
-  font-family: 'Josefin Sans', snas-serif;
+  font-family: 'Josefin Sans', sans-serif;
 }
 
 body {
@@ -160,7 +160,6 @@ section {
   gap: 5rem;
   transform: translateY(100%);
   z-index: 2;
-  /* border: solid 1px red; */
 }
 
 .spotlight-titles h1 {
@@ -202,19 +201,6 @@ section {
   padding: 2rem;
   text-align: center;
 }
-
-/* .spotlight-titles-container::before,
-    .spotlight-titles-container::after {
-      display: none;
-    } */
-
-/* .spotlight-titles {
-  left: 0;
-} */
-
-/* .spotlight-header {
-      display: none;
-    } */
 
 /* .intro h1 {
   offset-path: path('M20,20 C20,100 200,0 200,100');
